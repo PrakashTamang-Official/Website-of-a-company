@@ -1,0 +1,40 @@
+%% AI Solutions Website - Use Case Diagram (Admin + Visitor)
+%% File: aisolutions-usecase.mmd
+
+```mermaid
+flowchart LR
+	%% Actors
+	V[Visitor]
+	A[Admin]
+
+	%% Use cases (ovals)
+	UC_Browse((Browse Content))
+	UC_Search((Search Content))
+	UC_View((View Details))
+	UC_Login((Login / Register))
+	UC_Feedback((Submit Feedback))
+	UC_Upload((Upload Media))
+	UC_ManageContent((Manage Content))
+	UC_Moderate((Moderate Feedback))
+	UC_ManageUsers((Manage Users))
+	UC_Receive((Receive Notifications))
+
+	%% Relationships - Visitor
+	V --> UC_Browse
+	V --> UC_Search
+	V --> UC_View
+	V --> UC_Login
+
+	%% Relationships - Admin (registered user)
+	A --> UC_Login
+	A --> UC_ManageContent
+	A --> UC_Moderate
+	A --> UC_ManageUsers
+	A --> UC_Receive
+	A --> UC_Upload
+
+	%% Interactions between use cases (dashed)
+	UC_Login -.-> UC_Receive
+	UC_Upload -.-> UC_ManageContent
+	UC_Feedback -.-> UC_Moderate
+```
